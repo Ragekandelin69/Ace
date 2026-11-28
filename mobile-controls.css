@@ -1,0 +1,78 @@
+/* Sky Aces touch overlay */
+html, body { margin: 0; min-height: 100%; }
+#sky-aces-touch {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #fff;
+}
+#sky-aces-touch * { box-sizing: border-box; }
+#sky-aces-touch .sa-left,
+#sky-aces-touch .sa-right { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); pointer-events: auto; }
+#sky-aces-touch .sa-left { left: max(18px, env(safe-area-inset-left)); display:flex; flex-direction:column; align-items:center; gap:5px; }
+#sky-aces-touch .sa-stick {
+  width: 142px; height: 142px; border-radius: 50%;
+  position: relative; display:grid; place-items:center;
+  background: rgba(25, 39, 55, .50);
+  border: 2px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 0 0 12px rgba(255,255,255,.07), 0 3px 14px #0007;
+  touch-action: none;
+}
+#sky-aces-touch .sa-stick-ring { position:absolute; inset:24px; border:1px dashed #ffffff70; border-radius:50%; }
+#sky-aces-touch .sa-stick-knob {
+  width:58px; height:58px; border-radius:50%; position:absolute;
+  background: linear-gradient(#f4f7fa,#9eacba);
+  border:2px solid #fff; box-shadow:0 3px 8px #0008;
+  pointer-events:none; will-change:transform;
+}
+#sky-aces-touch .sa-hint { font-size:10px; letter-spacing:1.5px; font-weight:800; text-shadow:0 1px 3px #000; }
+#sky-aces-touch .sa-right {
+  right:max(18px, env(safe-area-inset-right));
+  display:flex; align-items:flex-end; gap:12px;
+}
+#sky-aces-touch .sa-btn {
+  border:2px solid #ffffffb8; color:#fff; font-weight:900;
+  border-radius:50%; width:72px; height:72px;
+  background:rgba(35,50,67,.82); box-shadow:0 3px 12px #0008;
+  font-size:13px; line-height:1.1; touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#sky-aces-touch .sa-btn small { font-size:8px; font-weight:700; }
+#sky-aces-touch .sa-power { width:80px; height:80px; background:rgba(35,104,75,.9); }
+#sky-aces-touch .sa-fire { background:rgba(166,55,48,.92); }
+#sky-aces-touch .sa-bomb { background:rgba(164,105,34,.92); }
+#sky-aces-touch .sa-btn.pressed { transform:scale(.94); filter:brightness(1.25); }
+#sky-aces-touch .sa-rotate {
+  display:none; position:absolute; inset:0; align-items:center; justify-content:center;
+  text-align:center; padding:24px; background:#101820eF; font-size:20px; font-weight:800;
+}
+@media (pointer:coarse) and (orientation:landscape) {
+  #sky-aces-touch { display:block; }
+}
+@media (pointer:coarse) and (orientation:portrait) {
+  #sky-aces-touch { display:block; }
+  #sky-aces-touch .sa-left, #sky-aces-touch .sa-right { display:none; }
+  #sky-aces-touch .sa-rotate { display:flex; }
+}
+
+
+@media (pointer:coarse) {
+  html, body { width:100%; height:100%; overflow:hidden; background:#000; }
+  #output, .footer { display:none !important; }
+  .emscripten_border {
+    position:fixed; inset:0; border:0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; background:#000;
+  }
+  canvas.emscripten {
+    max-width:100vw; max-height:100vh;
+    width:auto; height:auto; touch-action:none;
+  }
+  #status, #spinner, #progress { position:fixed; z-index:100001; }
+}
