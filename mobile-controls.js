@@ -50,9 +50,9 @@
     held.delete(key);
     sendKey("keyup", key);
   }
-  function tap(key) {
+  function tap(key, duration = 160) {
     press(key);
-    window.setTimeout(() => release(key), 90);
+    window.setTimeout(() => release(key), duration);
   }
   function releaseAll() {
     [...held].forEach(release);
@@ -87,7 +87,7 @@
   intro.id = "sky-aces-intro";
   intro.innerHTML = `
     <div class="sa-intro-card">
-      <div class="sa-wing">✦</div>
+      <img class="sa-intro-art" src="sky-aces-dogfight.png" alt="Punainen kolmataso hyökkää viholliskoneen kimppuun">
       <div class="sa-kicker">CLASSIC FLIGHT COMBAT</div>
       <div class="sa-logo">SKY <b>ACES</b></div>
       <div class="sa-rule"></div>
@@ -119,8 +119,8 @@
   let axis = { x: 0, y: 0 };
   let rollArmed = true;
   // Larger dead zone and longer travel reduce accidental steering.
-  const DEAD = 0.70;
-  const MAX = 58;
+  const DEAD = 0.88;
+  const MAX = 64;
 
   function updateStick(e) {
     const rect = stick.getBoundingClientRect();
@@ -142,7 +142,7 @@
 
     // The original game has one roll key (S), not separate left/right steering.
     // A horizontal push triggers one roll; return the stick toward center to re-arm.
-    const horizontal = Math.abs(nx) > 0.98 && Math.abs(nx) > Math.abs(ny) * 1.5;
+    const horizontal = Math.abs(nx) > 0.92 && Math.abs(nx) > Math.abs(ny) * 1.8;
     if (horizontal && rollArmed) {
       tap("s");
       rollArmed = false;
@@ -205,7 +205,9 @@
   }
 
   bindHold(power, "Tab");
-  bindTap(fire, "2");
+  // Firing is held for as long as the finger is down; this is more reliable
+  // than a short synthetic tap and allows simultaneous throttle + firing.
+  bindHold(fire, "2");
   bindTap(bomb, "1");
   bindTap(back, "Escape");
   bindTap(next, "Enter");

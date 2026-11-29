@@ -1,11 +1,12 @@
 SKY ACES – MOBIILIPÄIVITYS
 
-- Pelikuva on keskitetty ja sen molemmille puolille on varattu mustat ohjauspaneelit.
-- Ohjaustatti sekä TEHO-, KONEKIVÄÄRI- ja POMMI-painikkeet ovat mustilla sivualueilla.
-- TAKAISIN-, SEURAAVA- ja ALKUUN-painikkeet ovat vasemmassa sivupaneelissa.
-- Ohjaustatin keskialuetta ja liikkeen herkkyyttä on vähennetty vahinkokomentojen ehkäisemiseksi.
-- Vanha Suomipelit-mainoslinkki on poistettu ja tilalle on tehty Sky Aces -teemainen aloitusruutu.
-- Aloita-painike siirtyy pelin alkuun Enter-komennolla.
+- Aloitusruudussa on uusi ilmataistelukuva: punainen kolmataso hyökkää viholliskoneen kimppuun.
+- Ohjaustatin kuollutta aluetta on kasvatettu ja sivuttaisliikkeen kynnystä nostettu.
+- Konekivääri toimii painettuna pitotoimintona, ei lyhyenä napautuksena. Näin ampumisen pitäisi jatkua sormen ollessa painikkeella.
+- TEHO (Tab) on edelleen pitotoiminto. TEHOA ja konekivääriä/pommia voi käyttää eri sormilla yhtä aikaa.
+- Pommipainikkeen näppäinpulssia on pidennetty luotettavuuden parantamiseksi.
+- Mobiilin omassa aloitusruudussa ei näytetä näppäimistöasetuksia.
 
-GitHub Pages: pura ZIP ja lataa Sky-Aces-kansion SISÄLTÖ repositorion juureen siten, että index.html on juuressa.
-Testaa erityisesti aloitusruudun Aloita-painike sekä sivupaneelien ohjaimet iPhonella vaakasuunnassa.
+HUOM: Pelin alkuperäiset valikot ja WASM-ohjelman sisäiset näppäinasetukset ovat osa alkuperäistä peliä. Niiden poistamista ei voi varmistaa pelkällä verkkosivun mobiilipäivityksellä ilman pelin lähdekoodia ja uutta WASM-käännöstä. Kosketusnäppäinten toiminta pitää vielä testata iPhonen selaimessa.
+
+GitHub Pages: pura ZIP ja lataa Sky-Aces-kansion sisältö repositorion juureen siten, että index.html on juuressa.
