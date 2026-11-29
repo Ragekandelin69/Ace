@@ -11,7 +11,9 @@
     s: { code: "KeyS", keyCode: 83 },
     Tab: { code: "Tab", keyCode: 9 },
     "1": { code: "Digit1", keyCode: 49 },
-    "2": { code: "Digit2", keyCode: 50 }
+    "2": { code: "Digit2", keyCode: 50 },
+    Enter: { code: "Enter", keyCode: 13 },
+    Escape: { code: "Escape", keyCode: 27 }
   };
   const held = new Set();
 
@@ -67,6 +69,11 @@
       </div>
       <div class="sa-hint">OHJAUS</div>
     </div>
+    <div class="sa-menu">
+      <button class="sa-menu-btn sa-back" type="button">TAKAISIN</button>
+      <button class="sa-menu-btn sa-next" type="button">SEURAAVA</button>
+      <button class="sa-menu-btn sa-home" type="button">ALKUUN</button>
+    </div>
     <div class="sa-right">
       <button class="sa-btn sa-power" type="button">TEHO<br><small>pidä pohjassa</small></button>
       <button class="sa-btn sa-fire" type="button">AMMU</button>
@@ -79,13 +86,17 @@
   const power = root.querySelector(".sa-power");
   const fire = root.querySelector(".sa-fire");
   const bomb = root.querySelector(".sa-bomb");
+  const back = root.querySelector(".sa-back");
+  const next = root.querySelector(".sa-next");
+  const home = root.querySelector(".sa-home");
 
   let stickPointer = null;
   let center = { x: 0, y: 0 };
   let axis = { x: 0, y: 0 };
   let rollArmed = true;
-  const DEAD = 0.34;
-  const MAX = 34;
+  // Larger dead zone and longer travel reduce accidental steering.
+  const DEAD = 0.58;
+  const MAX = 54;
 
   function updateStick(e) {
     const rect = stick.getBoundingClientRect();
@@ -107,7 +118,7 @@
 
     // The original game has one roll key (S), not separate left/right steering.
     // A horizontal push triggers one roll; return the stick toward center to re-arm.
-    const horizontal = Math.abs(nx) > 0.72 && Math.abs(nx) > Math.abs(ny) * 1.15;
+    const horizontal = Math.abs(nx) > 0.94 && Math.abs(nx) > Math.abs(ny) * 1.35;
     if (horizontal && rollArmed) {
       tap("s");
       rollArmed = false;
@@ -172,6 +183,9 @@
   bindHold(power, "Tab");
   bindTap(fire, "2");
   bindTap(bomb, "1");
+  bindTap(back, "Escape");
+  bindTap(next, "Enter");
+  home.addEventListener("click", () => window.location.reload());
 
   window.addEventListener("blur", releaseAll);
   document.addEventListener("visibilitychange", () => {
