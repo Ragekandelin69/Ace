@@ -24,3 +24,12 @@ Tiedostot on yhdistetty käyttäjän toimittamaan selainversioon ja paketti on t
 ## Alkuperä ja lisenssi
 
 Pelin alkuperäiset tiedostot ja sisältö kuuluvat alkuperäisille oikeudenhaltijoille ja niiden lisenssi on GPL-3.0-or-later. Säilytä kaikki alkuperäiset tekijänoikeus- ja lisenssitiedot. Sky Aces on muokatun version nimi, ei alkuperäisen pelin virallinen julkaisu.
+
+
+## iPhone-näppäimistö
+
+Pilotin nimen syöttöruudussa napauta muistikirjan nimiriviä. `mobile-keyboard.js`
+kohdistaa oikean HTML-syöttökentän käyttäjän napautuksen aikana, jolloin iOS Safari
+voi avata oman näppäimistön. Näppäimistön tapahtumat kuplivat pelin Emscripten/SDL-
+kuuntelijoille. Tämä on staattisesti tarkistettu; lopullinen toiminta pitää vielä
+varmistaa iPhonen Safarissa.
