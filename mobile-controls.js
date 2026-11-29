@@ -63,23 +63,47 @@
   root.innerHTML = `
     <div class="sa-rotate">Käännä puhelin vaakasuuntaan pelataksesi</div>
     <div class="sa-left">
+      <div class="sa-nav">
+        <button class="sa-menu-btn sa-back" type="button">TAKAISIN</button>
+        <button class="sa-menu-btn sa-next" type="button">SEURAAVA</button>
+        <button class="sa-menu-btn sa-home" type="button">ALKUUN</button>
+      </div>
       <div class="sa-stick" role="application" aria-label="Lento-ohjain">
         <div class="sa-stick-ring"></div>
         <div class="sa-stick-knob"></div>
       </div>
-      <div class="sa-hint">OHJAUS</div>
-    </div>
-    <div class="sa-menu">
-      <button class="sa-menu-btn sa-back" type="button">TAKAISIN</button>
-      <button class="sa-menu-btn sa-next" type="button">SEURAAVA</button>
-      <button class="sa-menu-btn sa-home" type="button">ALKUUN</button>
+      <div class="sa-hint">LENTO-OHJAUS</div>
     </div>
     <div class="sa-right">
       <button class="sa-btn sa-power" type="button">TEHO<br><small>pidä pohjassa</small></button>
-      <button class="sa-btn sa-fire" type="button">AMMU</button>
+      <button class="sa-btn sa-fire" type="button">KONEKIVÄÄRI</button>
       <button class="sa-btn sa-bomb" type="button">POMMI</button>
-    </div>`;
+    </div>
+    <div class="sa-brand" aria-hidden="true"><span>SKY</span> ACES</div>`;
   document.body.appendChild(root);
+
+  // Branded mobile title screen replaces the old developer-link landing area.
+  const intro = document.createElement("div");
+  intro.id = "sky-aces-intro";
+  intro.innerHTML = `
+    <div class="sa-intro-card">
+      <div class="sa-wing">✦</div>
+      <div class="sa-kicker">CLASSIC FLIGHT COMBAT</div>
+      <div class="sa-logo">SKY <b>ACES</b></div>
+      <div class="sa-rule"></div>
+      <div class="sa-tagline">TAIVAALLA RATKAISEE LENTÄJÄ</div>
+      <button type="button" class="sa-start">ALOITA LENTO <span>›</span></button>
+      <div class="sa-intro-foot">MOBIILIVERSIO · KÄÄNNÄ PUHELIN VAAKASUUNTAAN</div>
+    </div>`;
+  document.body.appendChild(intro);
+  const startGame = () => {
+    if (!intro.isConnected) return;
+    intro.classList.add("sa-intro-hide");
+    window.setTimeout(() => intro.remove(), 260);
+    tap("Enter");
+  };
+  intro.querySelector(".sa-start").addEventListener("click", startGame);
+  intro.addEventListener("pointerup", e => { if (e.target === intro) startGame(); });
 
   const stick = root.querySelector(".sa-stick");
   const knob = root.querySelector(".sa-stick-knob");
@@ -95,8 +119,8 @@
   let axis = { x: 0, y: 0 };
   let rollArmed = true;
   // Larger dead zone and longer travel reduce accidental steering.
-  const DEAD = 0.58;
-  const MAX = 54;
+  const DEAD = 0.70;
+  const MAX = 58;
 
   function updateStick(e) {
     const rect = stick.getBoundingClientRect();
@@ -118,7 +142,7 @@
 
     // The original game has one roll key (S), not separate left/right steering.
     // A horizontal push triggers one roll; return the stick toward center to re-arm.
-    const horizontal = Math.abs(nx) > 0.94 && Math.abs(nx) > Math.abs(ny) * 1.35;
+    const horizontal = Math.abs(nx) > 0.98 && Math.abs(nx) > Math.abs(ny) * 1.5;
     if (horizontal && rollArmed) {
       tap("s");
       rollArmed = false;
